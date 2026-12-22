@@ -2,6 +2,8 @@
 
 Updated with a UI and a layering system to make it far more usable.
 
+**Tested on:** the Miyoo Mini Plus (MM+) only. It has not been tested on other Miyoo devices, such as the Miyoo Flip or the Miyoo Mini Flip.
+
 ## On-screen menus
 
 The Moonlight app now opens on a menu of its own instead of the terminal screens: pair with your PC, pick
@@ -73,8 +75,7 @@ layout is set up in the **Button layers** page of the app's menu:
 | **MENU + L1** | back to the base layer |
 | **MENU + SELECT** | quit Moonlight (same chord as before; cannot be rebound) |
 
-A second profile, **Classic keyboard**, reproduces the stock key mapping. It was reconstructed from the
-SDL library in this repository rather than from a running device, so check it against the stock app.
+A second profile, **Classic keyboard**, reproduces the stock key mapping.
 
 ### Things to know
 
@@ -88,7 +89,7 @@ SDL library in this repository rather than from a running device, so check it ag
 ---
 
 ## Keybinds
-![DefKbind](https://github.com/XK9274/moonlight-app-miyoo/assets/47260768/d631b786-f833-41da-bbe3-758e16fa6c2f)
+![DefKbind](https://github.com/user-attachments/assets/d631b786-f833-41da-bbe3-758e16fa6c2f)
 
 **Note**: without button layers, Moonlight on the Miyoo only passes keyboard commands to the host. These are the stock keys; with [button layers](#button-layers-gamepad-mouse-and-custom-keys) switched on (the default after installing them) the buttons act as a gamepad and a mouse instead, and the "Classic keyboard" profile brings these keys back.
 
@@ -116,15 +117,15 @@ SDL library in this repository rather than from a running device, so check it ag
 <summary>The old terminal menus (used if the on-screen menus cannot start, or if <code>config/classic_ui</code> exists)</summary>
 
 5. **Launch the Moonlight app**: Type in your PC's IP address.  
-   ![script_012](https://github.com/XK9274/moonlight-app-miyoo/assets/47260768/8ec94d40-d454-4535-b660-6e68d37ff1ec)
+   ![script_012](https://github.com/user-attachments/assets/8ec94d40-d454-4535-b660-6e68d37ff1ec)
 6. **Input the PIN**: The MMP will provide a pin; you need to input this on the Sunshine dashboard.  
-   ![script_014](https://github.com/XK9274/moonlight-app-miyoo/assets/47260768/ce398e2b-32a7-4a43-aeab-dea95700dbce)
+   ![script_014](https://github.com/user-attachments/assets/ce398e2b-32a7-4a43-aeab-dea95700dbce)
 7. **Confirmation Page**: On the MMP, you'll see a page asking if this was a success.  
-   ![script_015](https://github.com/XK9274/moonlight-app-miyoo/assets/47260768/fdc37de4-16fa-4dca-affb-423e4652eab4)
+   ![script_015](https://github.com/user-attachments/assets/fdc37de4-16fa-4dca-affb-423e4652eab4)
 8. **Success Screen**: You'll now see a success message.   
-   ![script_016](https://github.com/XK9274/moonlight-app-miyoo/assets/47260768/ed13c223-c89d-40bc-9646-4a1491a2f4d0)
+   ![script_016](https://github.com/user-attachments/assets/ed13c223-c89d-40bc-9646-4a1491a2f4d0)
 9. **App Screen**: When "yes" is selected, you'll now see the app screen.  
-   ![script_017](https://github.com/XK9274/moonlight-app-miyoo/assets/47260768/f8ebbafa-a19b-49ef-94f6-b990418b514c)
+   ![script_017](https://github.com/user-attachments/assets/f8ebbafa-a19b-49ef-94f6-b990418b514c)
 10. **Connect to an App**: Select an app and it should connect.
 
 </details>
@@ -136,7 +137,7 @@ SDL library in this repository rather than from a running device, so check it ag
 
 - Steward for SDL2
   - [GitHub Repository](https://github.com/steward-fu/sdl/tree/sdl-2.0.20_ssd202d_miyoo-mini_drastic)
-  - [Moonlight Repository](https://github.com/XK9274/sdl2-moonlight-miyoo/tree/sdl-2.0.20_ssd202d_miyoo-mini_moonlight)
+  - [Moonlight Repository](https://github.com/Vitty85/sdl2-moonlight-miyoo/tree/sdl-2.0.20_ssd202d_miyoo-mini_moonlight)
   
 - [Moonlight Upstream GitHub Repository](https://github.com/moonlight-stream/moonlight-embedded)
 
@@ -147,6 +148,3 @@ SDL library in this repository rather than from a running device, so check it ag
   comes with its own terms.
 
 - [The original awesome MM+ port by Vitty85](https://github.com/Vitty85/moonlight-app-miyoo)
----
-
-
