@@ -50,7 +50,7 @@ layout is set up in the **Button layers** page of the app's menu:
 > If the library cannot load, or `layers.cfg` has an error, the app falls back to the stock keyboard
 > buttons, so the stock behaviour should never be lost.
 
-![Button layers page](layers/docs/img/layers.png)
+![Button layers page](layers/docs/img/layers.png) | ![Button layers edit page](layers/docs/img/layersEdit.png)
 
 ### Using it
 
