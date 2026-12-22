@@ -57,7 +57,49 @@ start_moonlight() {
       
     cpuclock 1700
     monitor_output &
-    script -c "LD_PRELOAD=$moonlightdir/lib/libuuid.so moonlight -config ../config/moonlight.conf stream" /tmp/output
+
+    # Moonlight Controls: button layers. lib/libmlayers.so sits between
+    # Moonlight and SDL; config/layers.cfg says what the buttons do. Delete
+    # either file (or put "enabled 0" in layers.cfg) to get the stock buttons.
+    preload="$moonlightdir/lib/libuuid.so"
+    if [ -f "$moonlightdir/lib/libmlayers.so" ]; then
+        preload="$preload:$moonlightdir/lib/libmlayers.so"
+        export MLAYERS_CONFIG="$moonlightdir/config/layers.cfg"
+        export MLAYERS_LOG="$moonlightdir/config/mlayers.log"   # what it did; read it on a PC
+    fi
+    script -c "LD_PRELOAD=$preload moonlight -config ../config/moonlight.conf stream" /tmp/output
+}
+
+# The on-screen menus (bin/moonlight-ui): pairing, choosing the app, video
+# settings, button layers. "Start streaming" makes it write "stream" to
+# $uicmd and exit; this script then starts Moonlight, as the old menus did.
+#   - Create config/classic_ui (an empty file) to use the old terminal menus.
+#   - If bin/moonlight-ui cannot start (exit status other than 0), the old
+#     terminal menus run instead. Its error output is in config/mlui.log.
+#   - config/ui_rotate holds 0 if the picture is upside down (default 180).
+uicmd=/tmp/mlui_cmd
+
+gui_wanted() {
+    [ -x "$moonlightdir/bin/moonlight-ui" ] && [ ! -f "$moonlightdir/config/classic_ui" ]
+}
+
+run_gui() {
+    rm -f "$uicmd"
+    rotate=180
+    if [ -f "$moonlightdir/config/ui_rotate" ]; then
+        rotate=$(head -n 1 "$moonlightdir/config/ui_rotate" | tr -dc '0-9')
+    fi
+    case "$rotate" in
+        0|180) ;;
+        *) rotate=180 ;;
+    esac
+    "$moonlightdir/bin/moonlight-ui" -dir "$moonlightdir" -rotate "$rotate" -cmdfile "$uicmd" 2> "$moonlightdir/config/mlui.log"
+    [ $? -eq 0 ] || return 1
+    if [ -f "$uicmd" ] && grep -q '^stream' "$uicmd"; then
+        rm -f "$uicmd"
+        start_moonlight
+    fi
+    return 0
 }
 
 main() {
@@ -65,7 +107,9 @@ main() {
     save_fb_properties # to restore framebuffer properties on the way out, stops black screens leaving back to mainui
     touch /tmp/output 
 
-    if [ -f $moonlightdir/config/pairdone ]; then
+    if gui_wanted && run_gui; then
+        : # the on-screen menus did it all (and streamed, if asked to)
+    elif [ -f $moonlightdir/config/pairdone ]; then
         get_user_app
         if [ -f /tmp/launch ]; then
             start_moonlight
