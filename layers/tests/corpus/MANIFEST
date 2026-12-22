@@ -1,0 +1,67 @@
+invalid	invalid/00-empty-file.cfg	mlayers 1
+invalid	invalid/01-no-header.cfg	line 1
+invalid	invalid/02-future-version.cfg	unsupported
+invalid	invalid/03-unknown-statement.cfg	unknown statement
+invalid	invalid/04-setting-outside-profile.cfg	outside a profile
+invalid	invalid/05-layer-outside-profile.cfg	outside a profile
+invalid	invalid/06-bind-outside-layer.cfg	outside a layer
+invalid	invalid/07-unquoted-name.cfg	usage
+invalid	invalid/08-open-quote.cfg	closing quote
+invalid	invalid/09-bad-button.cfg	unknown button
+invalid	invalid/10-bad-pad-button.cfg	unknown pad button
+invalid	invalid/11-bad-stick.cfg	L or R
+invalid	invalid/12-bad-percent.cfg	1..100
+invalid	invalid/13-bad-percent2.cfg	1..100
+invalid	invalid/14-bad-mouse-percent.cfg	1..100
+invalid	invalid/15-zero-mouse-percent.cfg	1..100
+invalid	invalid/16-mouse-move-without-direction.cfg	usage
+invalid	invalid/17-bad-key.cfg	unknown key
+invalid	invalid/18-bad-mouse.cfg	unknown mouse
+invalid	invalid/19-bad-wheel.cfg	up or down
+invalid	invalid/20-bad-layer-op.cfg	unknown layer operation
+invalid	invalid/21-layer-name-unquoted.cfg	quotes
+invalid	invalid/22-unknown-layer.cfg	unknown layer
+invalid	invalid/23-base-is-not-switchable.cfg	base layer
+invalid	invalid/24-duplicate-bind.cfg	duplicate
+invalid	invalid/25-duplicate-chord.cfg	duplicate
+invalid	invalid/26-chord-needs-a-modifier.cfg	not listed
+invalid	invalid/27-self-chord.cfg	itself
+invalid	invalid/28-reserved-chord.cfg	reserved
+invalid	invalid/29-base-keyword-on-second-layer.cfg	first layer
+invalid	invalid/30-group-on-base.cfg	base layer
+invalid	invalid/31-speed-range.cfg	out of range
+invalid	invalid/32-wheel-range.cfg	out of range
+invalid	invalid/33-accel-range.cfg	out of range
+invalid	invalid/34-not-a-number.cfg	expected one number
+invalid	invalid/35-profile-without-layers.cfg	no layers
+invalid	invalid/36-modifiers-unknown.cfg	unknown button
+invalid	invalid/37-enabled-value.cfg	usage
+invalid	invalid/38-too-many-words.cfg	too many words
+invalid	invalid/39-line-number.cfg	line 7:
+invalid	invalid/40-too-many-layers.cfg	too many layers
+invalid	invalid/41-too-many-chords.cfg	too many chords
+invalid	invalid/42-too-many-profiles.cfg	too many profiles
+invalid	invalid/43-word-too-long.cfg	word too long
+invalid	invalid/44-bad-range-speed-low.cfg	out of range
+invalid	invalid/45-bad-range-speed-high.cfg	out of range
+invalid	invalid/46-bad-range-wheel.cfg	out of range
+invalid	invalid/47-bad-range-accel.cfg	out of range
+invalid	invalid/48-reset-with-extra.cfg	unexpected text
+invalid	invalid/49-none-with-extra.cfg	unexpected text
+invalid	invalid/50-key-combo-unknown.cfg	unknown key
+invalid	invalid/51-group-on-base.cfg	base layer cannot be in a group
+invalid	invalid/52-select-menu-chord-reverse.cfg	reserved
+invalid	invalid/53-backslash-escape-unterminated.cfg	closing quote
+valid	valid/54-header-only.cfg
+valid	valid/55-comments.cfg
+valid	valid/56-no-trailing-newline.cfg
+valid	valid/57-crlf.cfg
+valid	valid/58-lower-case.cfg
+valid	valid/59-every-action.cfg
+valid	valid/60-layer-name-case.cfg
+valid	valid/61-defaults.cfg
+valid	valid/62-disabled.cfg
+valid	valid/63-active-selection.cfg
+valid	valid/64-active-unknown.cfg
+valid	valid/65-escaped-quotes.cfg
+valid	valid/66-full-profile.cfg
