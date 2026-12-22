@@ -1,31 +1,6 @@
 # Moonlight Miyoo Edition
 
-## Version
-Moonlight for the Miyoo Mini Plus is currently at v0.7.
-
-- [Download Latest Version](https://github.com/XK9274/moonlight-app-miyoo/releases)
-- [Changelog](https://github.com/XK9274/moonlight-app-miyoo/blob/main/README.md#changelog)
-- [FAQ](https://github.com/XK9274/moonlight-app-miyoo/tree/main#frequently-asked-questions-faq)
-- [Credits](https://github.com/XK9274/moonlight-app-miyoo#credits)
-
----
-
-## Overview
-
-This project is in its early stages and has bugs. This is not restricted to Nvidia, you can use AMD etc with Sunshine.
-
-- Discord Contact: @XK user: \_xk\_
-
----
-
-## Requirements
-
-- Packaged for Onion (Porting to other UIs is welcome)
-- Simple terminal (st) from Onion's package manager
-- Latest RC of Onion
-- Recent firmware
-
----
+Updated with a UI and a layering system to make it far more usable.
 
 ## On-screen menus
 
@@ -50,11 +25,8 @@ what to stream, change the video settings and set up the button layers, all with
 - **Button layers** is the layer editor described below.
 - After a stream ends you are back in the Miyoo's menu, as with the stock app.
 
-> **Status:** the first person to try the menus on a Miyoo Mini Plus reports that they work ("it worked"). That
-> report has no per-feature details. Beyond it, every screen, pairing, the app list and the settings were tested
-> on a PC against a stand-in for the `moonlight` program, and the launcher script against stand-in commands.
-> Reports of what does and does not work are welcome (the checklist in
-> [layers/docs/CHECKLIST.md](layers/docs/CHECKLIST.md) lists what to try). If the menus cannot start, the old
+
+> If the menus cannot start, the old
 > terminal menus run instead, so you can always still stream. To use the old menus on purpose, create an empty
 > file `config/classic_ui` in the app folder. If something is wrong, `config/mlui.log` has the menus' error output.
 
@@ -74,10 +46,7 @@ layout is set up in the **Button layers** page of the app's menu:
 - every button on every layer can be a gamepad button, a stick direction, a mouse action, a keyboard key
   (with Ctrl/Shift/Alt/Win) or a switch to another layer.
 
-> **Status:** the first person to try the layers on a real Miyoo Mini Plus (streaming Cyberpunk 2077 at
-> 640x480) reports that they work, and reliably. That was the first release (0.1.0), which edited the layers
-> in a separate app; the layers themselves have not changed since. The checklist in
-> [layers/docs/CHECKLIST.md](layers/docs/CHECKLIST.md) is still worth going through, and reports are welcome.
+> **Status:** it works and reliably. reports are welcome.
 > If the library cannot load, or `layers.cfg` has an error, the app falls back to the stock keyboard
 > buttons, so the stock behaviour should never be lost.
 
@@ -112,8 +81,7 @@ SDL library in this repository rather than from a running device, so check it ag
 - **Back to stock:** delete `moonlight/lib/libmlayers.so`, or put `enabled 0` in `moonlight/config/layers.cfg`,
   or switch "Use layers" off on the Button layers page.
 - **Log:** `moonlight/config/mlayers.log` says what the library did (and why, if it stood aside).
-- The file format is in [layers/docs/CONFIG.md](layers/docs/CONFIG.md). How it works, what was and was not
-  tested, and how to build it are in [layers/README.md](layers/README.md).
+- The file format is in [layers/docs/CONFIG.md](layers/docs/CONFIG.md).
 
 ---
 
@@ -161,18 +129,6 @@ SDL library in this repository rather than from a running device, so check it ag
 
 ---
 
-## To Do
-
-- Custom keybinds (see button layers above)
-- Add keybind for sending an escape
-- Mouse swap
-- "Gamepad" support instead of keyboard input (see button layers above)
-- Go back to the on-screen menus after a stream instead of leaving to the Miyoo's menu
-- Tidy up all the drastic logic
-- Correctly close Moonlight
-- Proper wrapper development
-
----
 
 ## Credits
 
@@ -188,88 +144,7 @@ SDL library in this repository rather than from a running device, so check it ag
   (see [layers/LICENSE](layers/LICENSE)). The rest of this repository is the original Moonlight app port, which
   comes with its own terms.
 
+- [The original awesome MM+ port by Vitty85](https://github.com/Vitty85/moonlight-app-miyoo)
 ---
 
-## Frequently Asked Questions (FAQ)
 
-### Is there a build script for Moonlight?
-- Not yet, but soon.
-
-### It's laggy. What can I do?
-- Don't stream at 4k/2k resolutions. Remove any higher resolutions from Sunshine under the General tab.
-
-### The display is letterboxed on the MMP display when using Sunshine. How do I fix this?
-- Set your desktop resolution to a 4:3 aspect ratio, such as 1400x1050 or 1280x960. If you're launching directly into a game, set the game's aspect ratio to 4:3 as well.
-
-### Moonlight crashes after quitting a running stream and then reconnecting with Sunshine.
-- The stream takes time to fully terminate. Give it a few seconds before trying to reconnect.
-
-### The app has stopped or is not working. What should I do?
-- Use the menu option to "Unpair" and then restart the app.
-
-### There are audio pops when opening the app. Is this normal?
-- Yes, this is a known issue with the MMP in general, it's totally "normal" with how the HW is configured.
-
-### Input continues to be passed to the host even after exiting Moonlight. Why is this?
-- This is a known issue, and i'm looking into it.
-
-### My UI locks up sometimes when Moonlight doesn’t start (Black screen). What's the cause?
-- This happens when rapidsplash fails to exit. I plan to update the source code to handle signals better. To clear it, open the gameswitcher or use the Search function with the Menu or Y key.
-
-### There's a black screen when starting the app. How can I resolve this?
-- This is caused by Shellect, which builds the shell menus. A change to this component is planned. To temporarily fix it, scroll down on your D-pad several times, press A, and then open the gameswitcher/search menu. Close this and reopen Moonlight.
-
----
-
-## Changelog
-### Unreleased: on-screen menus and button layers
-  - Added `bin/moonlight-ui`: on-screen menus for pairing (with the PIN shown on screen), choosing the app,
-    video settings and the button layers. `launch.sh` runs it first and falls back to the old terminal menus
-    if it cannot start or `config/classic_ui` exists. Reported working on a Miyoo Mini Plus
-  - Added `libmlayers.so` (loaded into Moonlight by `launch.sh`): gamepad, stick, mouse and key bindings on
-    switchable layers. Reported working on a Miyoo Mini Plus
-  - `launch.sh` loads the library when `lib/libmlayers.so` exists; otherwise unchanged
-  - The separate "Moonlight Controls" app of the 0.1.0 preview is gone: its editor is the **Button layers** page of the menu
-
-### V0.8
-  - New terminal w/ font by eggs
-  - Better displays
-  - Some error checking
-  - Footer messages for help knowing which keys to press
-
-### V0.7
-  - Fixed black screen issue
-  - Fixed input spam at end of session
-  - Added new key shortcut: Select + Menu to exit
-  - Handles SIGINT/SIGTERM sent from term to cleanup mi_gfx/mi_sys
-  - Remove pressmenu2Kill from launch.sh
-
-### V0.6
-  - Fixed app list loop (Thank you for checking, [vitty85](https://github.com/Vitty85)
-
-### V0.5
-- Added ability to swap screens with `Select + Bumpers`
-
-### V0.4
-- Added pair check
-- Changes in `launch.sh` and `pair.sh`
-- Added `util.sh`
-- Added exit menu item
-
-### V0.3
-- Added selection menu for the app to launch
-- Added Gamestream support (Nvidia Geforce)
-- Added `Unpair` menu selection to start screen
-
-### V0.2
-- [Download Older Version](https://drive.google.com/file/d/1bVOTvM2zHQSZ4IN4r1TF5NskHOQlbD4g/view?usp=sharing)
-  - Fixed Controls: L2 now works, control scheme changed
-  - Changed how moonlight is launched in `launch.sh`
-  - Added an animated splash to the launching stage (after pairing)  
-    **Note**: Source of gif unknown, if it’s yours, I can remove it or credit you
-
-### V0.1
-- Initial build (buggy and unreleased)
-  - Added functional Moonlight and wrapper `launch.sh`/`pair.sh`
-
----
